@@ -1,0 +1,117 @@
+{
+  "name": "Weather_Workflow_n8n",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            },
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "19f20da5-9a52-42f0-832b-eb1032ee0864",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://api.openweathermap.org/data/2.5/weather?q=Attock&appid=YOUR_API_KEY&units=metric",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "7eb1f7ee-c281-4122-9373-3b2f131e56ac",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c8196944-4e80-4743-be6a-12feb064af95",
+              "name": "=city{{$json.name}}\n",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "85d6388c-0639-4eb0-912b-017c553b0a8e",
+              "name": "=temperature{{$json.main.temp}}",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "1158c637-f9ea-4462-bb03-3ba69410be08",
+              "name": "=condition{{$json.weather[0].description}}",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "d84ef29f-5531-4791-bc31-86431b701554",
+              "name": "=humidity{{$json.main.humidity}}",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "0b10748a-bf21-4f1e-a1bd-3ef4d73598df",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "534517fe-e15f-4bed-b784-0f50d19d01c2",
+  "meta": {
+    "instanceId": "3e5771475d908d5541b038b27f6b0bcc17d78fd19c731b79f281e5be3f8d87bc"
+  },
+  "id": "Cca42cUTYUBoXKHj",
+  "tags": []
+}
